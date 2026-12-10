@@ -1,6 +1,6 @@
 {
   "appId": "com.finch.ai.studio",
   "appName": "Finch AI",
-  "webDir": "www",
+  "webDir": ".",
   "bundledWebRuntime": false
 }
