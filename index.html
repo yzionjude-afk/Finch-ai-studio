@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07110d"><title>FINCH AI</title>
+<style>
+:root{--bg:#07110d;--panel:#0d1b14;--panel2:#12251a;--line:#1e3a29;--green:#5cff9a;--muted:#9bb4a3;--white:#effff4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#183d27 0,#07110d 52%);color:var(--white);font:15px system-ui,Arial;min-height:100dvh}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07110df2;backdrop-filter:blur(10px);z-index:3}
+.logo{font-weight:900;letter-spacing:2px;color:var(--green);font-size:18px}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:18px 14px 110px}.hero{padding:18px 4px 14px}.hero h1{font-size:27px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.model{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:left;color:var(--white);min-height:83px}.model.active{border-color:var(--green);background:#10291a;box-shadow:0 0 0 1px #5cff9a33}.model b{display:block;font-size:12px;line-height:1.3}.model small{color:var(--muted);font-size:10px;display:block;margin-top:6px}
+.notice{font-size:11px;color:#b4c9ba;background:#102018;border:1px solid var(--line);padding:10px 12px;border-radius:12px;line-height:1.5}
+.chat{margin-top:16px;display:flex;flex-direction:column;gap:12px}.msg{max-width:92%;padding:12px 14px;border-radius:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}.user{align-self:flex-end;background:#16452a;border:1px solid #286b42}.who{font-size:10px;color:var(--green);font-weight:800;margin-bottom:5px;letter-spacing:.7px}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px max(14px,calc((100vw - 730px)/2));background:#07110df2;border-top:1px solid var(--line);display:flex;gap:8px;z-index:4}.composer textarea{flex:1;resize:none;min-height:48px;max-height:120px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--white);font:14px system-ui;outline:none}.send{border:0;border-radius:13px;background:var(--green);color:#062010;font-weight:900;padding:0 17px}
+.actions{display:flex;gap:8px;margin-top:10px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white);padding:9px 12px;border-radius:10px;font-size:12px}
+@media(max-width:380px){.models{grid-template-columns:1fr}.model{min-height:0}.model small{display:inline;margin-left:5px}}
+</style></head>
+<body>
+<header><div class="logo">FINCH AI</div><div class="tag">LOCAL DEMO • FREE</div></header>
+<main>
+<section class="hero"><h1>Your AI workspace.</h1><p>Choose a demo assistant and ask anything.</p></section>
+<div class="models" id="models">
+<button class="model active" data-model="Claude Opus 5.5"><b>Claude Opus 5.5</b><small>Careful reasoning demo</small></button>
+<button class="model" data-model="Fable 5.2"><b>Fable 5.2</b><small>Creative assistant demo</small></button>
+<button class="model" data-model="Astra 5.5"><b>Astra 5.5</b><small>Fast general assistant demo</small></button>
+</div>
+<div class="notice"><b>Honest demo:</b> These are simulated assistant styles, not real Claude, Fable, or Astra models. No paid API or fake key is used. Replies are generated locally with lightweight rules, so this works offline but is not equivalent to a large AI model.</div>
+<div class="actions"><button class="secondary" id="clear">Clear chat</button><button class="secondary" id="about">About this app</button></div>
+<div class="chat" id="chat"><div class="msg bot"><div class="who">FINCH AI</div>Hi! I'm your local demo assistant. Pick a style above and ask a question. I can help with explanations, ideas, writing, and simple coding guidance.</div></div>
+</main>
+<form class="composer" id="form"><textarea id="prompt" placeholder="Message Finch AI…" rows="1"></textarea><button class="send" type="submit">SEND</button></form>
+<script>
+const chat=document.querySelector('#chat'), promptBox=document.querySelector('#prompt');let model='Claude Opus 5.5';
+document.querySelectorAll('.model').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.model').forEach(x=>x.classList.remove('active'));b.classList.add('active');model=b.dataset.model;addMsg('bot','Switched to '+model+'. This is a simulated style, not the real model.');}));
+function addMsg(type,text){let d=document.createElement('div');d.className='msg '+type;if(type==='bot'){let w=document.createElement('div');w.className='who';w.textContent=model.toUpperCase()+' • DEMO';d.append(w)}d.append(document.createTextNode(text));chat.append(d);window.scrollTo(0,document.body.scrollHeight)}
+function answer(q){let s=q.toLowerCase(),prefix=model==='Fable 5.2'?'Creative take: ':model==='Astra 5.5'?'Quick answer: ':'Let’s reason it through: ';
+if(/^(hi|hello|hey)\b/.test(s))return 'Hello! What would you like to work on today?';
+if(s.includes('who are you')||s.includes('what are you'))return 'I’m Finch AI, a lightweight offline demo with three simulated assistant styles. I am not connected to Claude, Fable, or Astra.';
+if(s.includes('html')||s.includes('javascript')||s.includes('code')||s.includes('program'))return prefix+'I can help plan the solution. Tell me the exact feature, what should happen when a user taps it, and any error you see. For code changes, share the relevant file so I can work from your actual structure.';
+if(s.includes('explain')||s.includes('what is')||s.includes('why'))return prefix+'Here is a simple way to approach it:\n\n1. Identify the main idea.\n2. Break it into smaller parts.\n3. Check each part with an example.\n\nI’m an offline demo, so verify important facts with a trusted source.';
+if(s.includes('idea')||s.includes('story')||s.includes('name'))return 'Here are three directions to explore:\n\n• Simple and clear: focus on one strong core feature.\n• Distinctive: give it a memorable theme and visual identity.\n• Practical: build a small first version, test it, then expand.\n\nTell me the topic and I can tailor the ideas.';
+if(s.includes('help')||s.includes('how'))return prefix+'I can help break the task into steps. Start by telling me your goal, what you have tried, and what result you expected.';
+return prefix+'I understand the question as: “'+q+'”\n\nA useful next step is to split it into the goal, the constraints, and the result you want. I can give a more specific answer if you add context. Note: this offline demo uses simple local response rules, not a trained large language model.';
+}
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();let q=promptBox.value.trim();if(!q)return;addMsg('user',q);promptBox.value='';setTimeout(()=>addMsg('bot',answer(q)),120)});
+document.querySelector('#clear').onclick=()=>{chat.replaceChildren();addMsg('bot','Chat cleared. What would you like to ask?')};
+document.querySelector('#about').onclick=()=>addMsg('bot','FINCH AI is a free, offline HTML demo packaged with Capacitor. The model names are fictional labels for response styles. It does not impersonate or provide access to proprietary AI models.');
+promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,120)+'px'});
+</script></body></html>
